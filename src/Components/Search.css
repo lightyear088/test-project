@@ -1,0 +1,242 @@
+/* Search.css - Премиальный минималистичный стиль (Продолжение дизайн-системы) */
+
+:root {
+  --bg-main: #faf9f6;          
+  --bg-card: #ffffff;          
+  --text-main: #111111;        
+  --text-muted: #6e6e73;       
+  --border-color: #e5e5e7;     
+  --accent-dark: #111111;      
+  --shadow-subtle: 0 4px 24px rgba(0, 0, 0, 0.02);
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-container {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Шапка поиска */
+.search-header {
+  text-align: center;
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.search-title {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px 0;
+}
+
+.search-subtitle {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Строка поиска (Search Bar) */
+.search-bar-wrapper {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+.search-input-group {
+  position: relative;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 16px;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 48px 16px 48px; /* Отступы для иконки и крестика */
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-subtle);
+  transition: var(--transition-smooth);
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent-dark);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.clear-input-button {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clear-input-button:hover {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+.search-button {
+  padding: 0 32px;
+  background-color: var(--accent-dark);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.search-button:hover {
+  background-color: #2a2a2a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.search-button:active {
+  transform: scale(0.96);
+}
+
+/* Основной контент поиска */
+.search-content {
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Пустое состояние (до поиска) */
+.search-empty-state {
+  text-align: center;
+  margin-top: 40px;
+  animation: fadeIn 0.5s ease;
+}
+
+.hint-text {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.search-suggestions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.suggestion-chip {
+  padding: 8px 16px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  font-size: 14px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.suggestion-chip:hover {
+  border-color: var(--accent-dark);
+  background-color: var(--bg-main);
+  transform: translateY(-2px);
+}
+
+/* Состояние "Ничего не найдено" */
+.search-no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 30vh;
+  gap: 24px;
+}
+
+.reset-search-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.reset-search-btn:hover {
+  background-color: var(--bg-card);
+  border-color: var(--text-main);
+}
+
+/* Результаты поиска */
+.search-results-section {
+  animation: fadeIn 0.4s ease;
+}
+
+.results-count {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin: 0 0 32px 0;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+}
+
+/* Анимация появления карточек */
+.search-card-animation {
+  animation: slideUp 0.5s ease backwards;
+}
+
+.search-card-animation:nth-child(1) { animation-delay: 0.05s; }
+.search-card-animation:nth-child(2) { animation-delay: 0.1s; }
+.search-card-animation:nth-child(3) { animation-delay: 0.15s; }
+.search-card-animation:nth-child(4) { animation-delay: 0.2s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

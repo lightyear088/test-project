@@ -1,0 +1,176 @@
+/* Katalog.css - Премиальный минималистичный стиль (Продолжение дизайн-системы) */
+
+:root {
+  --bg-main: #faf9f6;          /* Алебастровый фон (связь с Кабинетом) */
+  --bg-card: #dadada;          /* Чистый белый для карточек */
+  --text-main: #111111;        
+  --text-muted: #6e6e73;       
+  --border-color: #e5e5e7;     
+  --accent-dark: #111111;      /* Строгий акцент для кнопок покупки */
+  --shadow-subtle: 0 4px 24px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.06);
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Общий контейнер страницы */
+.katalog-container {
+  font-family: var(--font-family);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Элегантная анимация загрузки */
+.katalog-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+}
+
+.pulse-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* Шапка каталога */
+.katalog-header {
+  text-align: center;
+  margin-bottom: 56px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.katalog-title {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px 0;
+}
+
+.katalog-subtitle {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Сетка товаров (Адаптивная) */
+.katalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 32px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Карточка товара */
+.katalog-card {
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+  border: 1px solid rgba(0, 0, 0, 0.015);
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+/* Эффект "всплытия" карточки при наведении */
+.katalog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Обёртка для картинки (сохраняет пропорции 4:5 для одежды) */
+.card-image-wrapper {
+  width: 100%;
+  padding-top: 125%; 
+  position: relative;
+  background-color: #f4f4f7;
+  overflow: hidden;
+}
+
+.card-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Плавный зум картинки при наведении на карточку */
+.katalog-card:hover .card-image {
+  transform: scale(1.05);
+}
+
+/* Текстовый блок карточки */
+.card-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 6px 0;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.card-price {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 0 0 24px 0;
+  font-weight: 400;
+}
+
+/* Кнопка добавления в корзину */
+.card-button {
+  margin-top: auto;
+  width: 100%;
+  padding: 14px 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Строгий "Tesla/Apple" hover: кнопка заливается черным цветом */
+.card-button:hover {
+  background-color: var(--accent-dark);
+  color: #ffffff;
+  border-color: var(--accent-dark);
+}
+
+.card-button:active {
+  transform: scale(0.97);
+}
